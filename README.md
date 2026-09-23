@@ -13,13 +13,13 @@ Pred začiatkom práce si, prosím, prejdi základné pokyny uvedené nižšie. 
 Repozitár si najskôr naklonuj do svojho počítača:
 
 ```bash
-git clone https://gitlab.science.upjs.sk/martin_baca/bp_nazar_popovych.git
+git clone https://gitlab.science.upjs.sk/studentske-projekty/bakalarske-prace/nazar-popovych.git
 ```
 
 Následne prejdi do adresára projektu:
 
 ```bash
-cd bp_nazar_popovych
+cd nazar-popovych
 ```
 
 Aktuálny stav repozitára môžeš kedykoľvek skontrolovať pomocou:
