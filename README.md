@@ -1,93 +1,200 @@
-# BP_nazar_popovych
+# Bakalárska práca Nazar Popovych
 
+Tento repozitár slúži na vývoj a verzovanie zdrojového kódu bakalárskej práce.
 
+Pred začiatkom práce si, prosím, prejdi základné pokyny uvedené nižšie. Dôležitou súčasťou práce na projekte je správne používanie systému Git a dodržiavanie dohodnutého Git workflow.
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Začíname
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### 1. Naklonovanie repozitára
 
-## Add your files
+Repozitár si najskôr naklonuj do svojho počítača:
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.science.upjs.sk/martin_baca/bp_nazar_popovych.git
-git branch -M main
-git push -uf origin main
+```bash
+git clone https://gitlab.science.upjs.sk/martin_baca/bp_nazar_popovych.git
 ```
 
-## Integrate with your tools
+Následne prejdi do adresára projektu:
 
-* [Set up project integrations](https://gitlab.science.upjs.sk/martin_baca/bp_nazar_popovych/-/settings/integrations)
+```bash
+cd bp_nazar_popovych
+```
 
-## Collaborate with your team
+Aktuálny stav repozitára môžeš kedykoľvek skontrolovať pomocou:
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```bash
+git status
+```
 
-## Test and Deploy
+Pred začiatkom novej práce je vhodné skontrolovať, že máš aktuálnu verziu hlavnej vetvy:
 
-Use the built-in continuous integration in GitLab.
+```bash
+git switch main
+git pull
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+> **Dôležité:** Nové zmeny sa nevyvíjajú priamo vo vetve `main`. Pre každú samostatnú úlohu alebo funkcionalitu sa vytvára nová branch. Podrobný postup je popísaný v dokumente [`docs/git-workflow.md`](docs/git-workflow.md).
 
-***
+---
 
-# Editing this README
+## Git a GitLab
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Pri práci na projekte budeme používať **Git** na verzovanie zdrojového kódu a **GitLab** na zdieľanie repozitára a spoluprácu.
 
-## Suggestions for a good README
+Pred začiatkom vývoja je potrebné rozumieť základnému Git workflow.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Mal by si vedieť:
 
-## Name
-Choose a self-explaining name for your project.
+* aký je rozdiel medzi lokálnym a vzdialeným (*remote*) repozitárom,
+* naklonovať existujúci repozitár,
+* skontrolovať aktuálny stav repozitára,
+* stiahnuť najnovšie zmeny,
+* vytvárať a prepínať sa medzi branchami,
+* pripraviť zmeny na commit,
+* vytvoriť commit,
+* odoslať svoju branch do vzdialeného repozitára,
+* pracovať s Merge Requestom,
+* základný princíp kontroly a mergovania zmien do vetvy `main`.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Medzi základné príkazy, s ktorými by si mal vedieť pracovať, patria:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```bash
+git clone
+git status
+git pull
+git branch
+git switch
+git add
+git commit
+git push
+git log
+git diff
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Nie je potrebné naučiť sa všetky Git príkazy naspamäť. Dôležité je najmä **pochopiť princíp práce s Gitom a vedieť, ktorý príkaz použiť v konkrétnej situácii**.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## Odporúčané materiály
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Pred začiatkom práce na projekte si prejdi nasledujúce dva krátke kurzy.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### 1. Introduction to Git
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+**GitHub Skills – Introduction to Git**
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+https://github.com/skills/introduction-to-git
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Kurz je určený pre začiatočníkov a vysvetľuje základné princípy práce s Gitom, napríklad:
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+* repozitáre,
+* konfiguráciu Gitu,
+* commity,
+* históriu projektu,
+* porovnávanie zmien,
+* branches,
+* základné princípy spolupráce.
 
-## License
-For open source projects, say how it is licensed.
+Kurz používa Git cez **command line (CLI)** a Visual Studio Code.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+---
+
+### 2. Introduction to GitHub
+
+**GitHub Skills – Introduction to GitHub**
+
+https://github.com/skills/introduction-to-github
+
+Tento kurz sa sústreďuje najmä na workflow pri spoločnom vývoji:
+
+1. vytvorenie branche,
+2. vykonanie zmien,
+3. vytvorenie commitu,
+4. odoslanie zmien,
+5. vytvorenie Pull Requestu,
+6. kontrolu zmien,
+7. merge.
+
+> **Poznámka:** Kurz používa GitHub, kde sa používa pojem **Pull Request**. V tomto projekte používame GitLab, kde sa rovnaký koncept označuje ako **Merge Request**.
+
+Princíp práce je však veľmi podobný.
+
+---
+
+## Git Cheat Sheet
+
+Nie je potrebné pamätať si všetky Git príkazy.
+
+Pri práci môžeš používať stručný prehľad najčastejšie používaných príkazov:
+
+### Atlassian Git Cheat Sheet
+
+https://www.atlassian.com/git/tutorials/atlassian-git-cheatsheet
+
+Obsahuje prehľad príkazov pre:
+
+* vytvorenie a klonovanie repozitára,
+* prácu so zmenami,
+* commity,
+* branches,
+* vzdialené repozitáre,
+* históriu,
+* základné možnosti vrátenia zmien.
+
+Ako doplnkový materiál môžeš použiť aj:
+
+### GitHub Git Cheat Sheet
+
+https://docs.github.com/en/get-started/git-basics/git-cheatsheet
+
+---
+
+## Workflow projektu
+
+Samotná znalosť Git príkazov nestačí. Pri práci na projekte budeme dodržiavať jednotný spôsob práce.
+
+Základný princíp je:
+
+```text
+main
+  │
+  └── nová branch
+         │
+         ├── development
+         ├── testovanie
+         ├── commit
+         └── push
+                │
+                └── Merge Request
+                       │
+                       ├── kontrola zmien
+                       ├── prípadné opravy
+                       └── merge do main
+```
+
+### Základné pravidlo
+
+> **Zmeny nevykonávame priamo vo vetve `main`.**
+
+Pre každú samostatnú úlohu, novú funkcionalitu alebo opravu sa vytvára vlastná branch. Zmena sa do `main` dostane až po dokončení práce a kontrole prostredníctvom **Merge Requestu**.
+
+Podrobné pravidlá týkajúce sa:
+
+* práce s branchami,
+* pomenovania branchí,
+* vytvárania commitov,
+* pomenovania commitov,
+* Merge Requestov,
+* práce s vetvou `main`,
+* používania `.gitignore`,
+* citlivých údajov a konfiguračných súborov,
+
+sú uvedené v samostatnom dokumente:
+
+### [`docs/git-workflow.md`](docs/git-workflow.md)
+
+Tento dokument si prečítaj **pred vykonaním prvých zmien v projekte**.
+
+---
