@@ -25,7 +25,12 @@ main
 
 ---
 
-<details> <summary>##1. Vetva `main`</summary>
+<details>
+<summary>
+
+##1. Vetva `main`
+
+</summary>
 
 Vetva `main` predstavuje hlavnú a stabilnú verziu projektu.
 
