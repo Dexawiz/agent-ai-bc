@@ -839,7 +839,7 @@ A pre ďalšiu úlohu vytvoríme **novú branch**.
 
 ---
 
-<details>
+<details open>
 <summary>
 
 # 11. Workflow v skratke
