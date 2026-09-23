@@ -28,7 +28,7 @@ main
 <details>
 <summary>
 
-## 1. Vetva `main`
+# 1. Vetva `main`
 
 </summary>
 
@@ -58,7 +58,12 @@ Zmeny sa do `main` dostávajú prostredníctvom **Merge Requestu** až po dokon�
 
 ---
 
+<details>
+<summary>
+
 # 2. Práca s branchami
+
+</summary>
 
 ## Čo je branch?
 
@@ -258,9 +263,16 @@ Preto budeme v tomto projekte **preferovať `git switch`**.
 
 **Viac informácií:** Git documentation – `git switch`.
 
+</details>
+
 ---
 
+<details>
+<summary>
+
 # 3. Commity
+
+</summary>
 
 ## Čo je commit?
 
@@ -453,9 +465,16 @@ Pre stručnejšiu podobu:
 git log --oneline
 ```
 
+</details>
+
 ---
 
+<details>
+<summary>
+
 # 4. Push zmien
+
+</summary>
 
 Commity vytvorené pomocou:
 
@@ -481,9 +500,16 @@ Pri ďalších zmenách už následne stačí:
 git push
 ```
 
+</details>
+
 ---
 
+<details>
+<summary>
+
 # 5. Merge Request
+
+</summary>
 
 Keď je práca v branche dokončená a otestovaná, vytvoríme na GitLabe **Merge Request**.
 
@@ -562,9 +588,16 @@ alebo:
 new version
 ```
 
+</details>
+
 ---
 
+<details>
+<summary>
+
 # 6. Opravy počas review
+
+</summary>
 
 Ak sa počas kontroly Merge Requestu nájde problém, **nevytvárame novú branch ani nový Merge Request**.
 
@@ -586,9 +619,16 @@ git push
 
 Existujúci Merge Request sa automaticky aktualizuje o nové commity.
 
+</details>
+
 ---
 
+<details>
+<summary>
+
 # 7. Po merge
+
+</summary>
 
 Po začlenení Merge Requestu už feature branch spravidla nepotrebujeme.
 
@@ -612,9 +652,16 @@ git switch -c feature/next-feature
 
 Staré feature branches po úspešnom merge nie je potrebné dlhodobo udržiavať.
 
+</details>
+
 ---
 
+<details>
+<summary>
+
 # 8. `.gitignore`
+
+</summary>
 
 Nie všetky súbory, ktoré vzniknú počas vývoja, patria do Git repozitára.
 
@@ -643,9 +690,16 @@ Súbor `.gitignore` je súčasťou repozitára, takže rovnaké pravidlá platia
 
 **Viac informácií:** Git documentation – `.gitignore`.
 
+</details>
+
 ---
 
+<details>
+<summary>
+
 # 9. Citlivé údaje
+
+</summary>
 
 Do Git repozitára **nikdy necommitujeme citlivé údaje**, napríklad:
 
@@ -692,9 +746,16 @@ ktorý sa do repozitára neodosiela.
 
 > Ak bol token, heslo alebo API kľúč už commitnutý a odoslaný do vzdialeného repozitára, nestačí ho jednoducho odstrániť v ďalšom commite. Citlivý údaj mohol zostať v Git histórii a mal by sa považovať za kompromitovaný.
 
+</details>
+
 ---
 
+<details>
+<summary>
+
 # 10. Kompletný príklad workflow
+
+</summary>
 
 Predstavme si, že začíname implementovať vyhľadávanie produktov.
 
@@ -774,9 +835,16 @@ git pull
 
 A pre ďalšiu úlohu vytvoríme **novú branch**.
 
+</details>
+
 ---
 
+<details>
+<summary>
+
 # 11. Workflow v skratke
+
+</summary>
 
 Pri každej novej úlohe postupuj podľa nasledujúceho procesu:
 
@@ -803,6 +871,8 @@ Pri každej novej úlohe postupuj podľa nasledujúceho procesu:
         ↓
 11. Aktualizuj lokálny main
 ```
+
+</details>
 
 Najdôležitejšie pravidlá sú:
 
