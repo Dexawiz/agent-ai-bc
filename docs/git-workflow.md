@@ -28,7 +28,7 @@ main
 <details>
 <summary>
 
-##1. Vetva `main`
+## 1. Vetva `main`
 
 </summary>
 
