@@ -39,6 +39,68 @@ git pull
 
 ---
 
+## Python prostredie a dependencies – `uv`
+
+Na správu Python prostredia a dependencies používame v projekte nástroj [`uv`](https://docs.astral.sh/uv/).
+
+Po naklonovaní repozitára alebo po stiahnutí zmien, ktoré upravujú dependencies projektu, synchronizuj lokálne prostredie pomocou:
+
+```bash
+uv sync
+```
+
+Na spúšťanie projektu a nástrojov preferujeme:
+
+```bash
+uv run <command>
+```
+
+Napríklad:
+
+```bash
+uv run python main.py
+```
+
+Nové dependencies pridávaj pomocou:
+
+```bash
+uv add <package>
+```
+
+Development dependencies:
+
+```bash
+uv add --dev <package>
+```
+
+Dependency odstrániš pomocou:
+
+```bash
+uv remove <package>
+```
+
+### Základné pravidlá
+
+* dependencies projektu spravujeme pomocou `uv`, nie pomocou `pip install`,
+* `pyproject.toml` commitujeme do Git repozitára,
+* `uv.lock` commitujeme do Git repozitára a neupravujeme ho manuálne,
+* lokálne virtuálne prostredie `.venv/` necommitujeme,
+* na spúšťanie príkazov preferujeme `uv run`.
+
+Podrobný spôsob práce s `uv` v rámci tohto projektu je popísaný v dokumente:
+
+### [`docs/uv-workflow.md`](docs/uv-workflow.md)
+
+Technické detaily, možnosti konfigurácie a ďalšie funkcie nástroja `uv` nájdeš v oficiálnej dokumentácii:
+
+**uv – oficiálna dokumentácia:**  
+https://docs.astral.sh/uv/
+
+**Inštalácia uv:**  
+https://docs.astral.sh/uv/getting-started/installation/
+
+---
+
 ## Git a GitLab
 
 Pri práci na projekte budeme používať **Git** na verzovanie zdrojového kódu a **GitLab** na zdieľanie repozitára a spoluprácu.
