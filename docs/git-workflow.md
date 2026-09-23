@@ -25,7 +25,7 @@ main
 
 ---
 
-<details> <summary><strong>1. Vetva main</strong></summary>
+<details> <summary><strong>##1. Vetva `main`</strong></summary>
 
 Vetva `main` predstavuje hlavnú a stabilnú verziu projektu.
 
@@ -48,6 +48,8 @@ Namiesto toho pre každú novú funkcionalitu, opravu alebo inú samostatnú úl
 > **Pravidlo:** `main` by mal vždy obsahovať funkčnú a skontrolovanú verziu projektu.
 
 Zmeny sa do `main` dostávajú prostredníctvom **Merge Requestu** až po dokončení a kontrole práce.
+
+</details>
 
 ---
 
