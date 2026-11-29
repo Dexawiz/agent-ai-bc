@@ -1,19 +1,15 @@
-# Virtual environment
-.venv/
-
 # Python
 __pycache__/
 *.pyc
+.venv/
+.pytest_cache/
 
 # IDE
 .idea/
 
-# Environment variables and API keys
+# Environment variables
 .env
 
 # Generated data
 data/raw/
 data/products.json
-
-# Testing
-.pytest_cache/
