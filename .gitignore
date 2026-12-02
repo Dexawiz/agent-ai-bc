@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# IDE
+.idea/
+
+# Environment variables
+.env
+
+# Generated data
+data/raw/
+data/products.json
