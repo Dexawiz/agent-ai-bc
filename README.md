@@ -1,262 +1,292 @@
-# Bakalárska práca Nazar Popovych
+# AI Agent for Automated Product Discovery
 
-Tento repozitár slúži na vývoj a verzovanie zdrojového kódu bakalárskej práce.
+## Description
 
-Pred začiatkom práce si, prosím, prejdi základné pokyny uvedené nižšie. Dôležitou súčasťou práce na projekte je správne používanie systému Git a dodržiavanie dohodnutého Git workflow.
+This project is being developed as part of a bachelor's thesis focused on automated product discovery and recommendation in an e-commerce environment.
 
----
+The selected product domain is **mobile phones (smartphones)**.
 
-## Začíname
+The current prototype automatically searches for products on NAY.sk, visits individual product pages, extracts product information and technical specifications, and stores the results in a structured JSON format.
 
-### 1. Naklonovanie repozitára
+Each search is stored in a separate experiment directory, allowing previous results to be preserved and analyzed.
 
-Repozitár si najskôr naklonuj do svojho počítača:
+## Features
 
-```bash
-git clone https://gitlab.science.upjs.sk/studentske-projekty/bakalarske-prace/nazar-popovych.git
-```
+- Automated browser navigation and product search.
+- Product discovery and detailed page acquisition.
+- Structured data extraction using JSON-LD.
+- Recovery from known JSON-LD syntax errors.
+- Filtering of non-smartphone products.
+- Product data validation using Pydantic.
+- Storage of extracted data in JSON format.
+- Storage of raw HTML pages for further analysis.
+- Handling of empty search queries and missing search results.
+- Automatic creation of a unique directory for each search.
+- Preservation of previous experiment results.
+- Collection of experiment metadata and extraction statistics.
+- Measurement of search execution time.
 
-Následne prejdi do adresára projektu:
+## Technologies
 
-```bash
-cd nazar-popovych
-```
+- Python 3.14
+- uv — Python environment and dependency management
+- Playwright — browser automation
+- BeautifulSoup — HTML parsing
+- Pydantic — data modeling and validation
 
-Aktuálny stav repozitára môžeš kedykoľvek skontrolovať pomocou:
+## Installation
 
-```bash
-git status
-```
+### 1. Install uv
 
-Pred začiatkom novej práce je vhodné skontrolovať, že máš aktuálnu verziu hlavnej vetvy:
+Make sure that uv is installed on your system.
 
-```bash
-git switch main
-git pull
-```
+Official installation guide: https://docs.astral.sh/uv/getting-started/installation/
 
-> **Dôležité:** Nové zmeny sa nevyvíjajú priamo vo vetve `main`. Pre každú samostatnú úlohu alebo funkcionalitu sa vytvára nová branch. Podrobný postup je popísaný v dokumente [`docs/git-workflow.md`](docs/git-workflow.md).
-
----
-
-## Python prostredie a dependencies – `uv`
-
-Na správu Python prostredia a dependencies používame v projekte nástroj [`uv`](https://docs.astral.sh/uv/).
-
-Po naklonovaní repozitára alebo po stiahnutí zmien, ktoré upravujú dependencies projektu, synchronizuj lokálne prostredie pomocou:
-
-```bash
-uv sync
-```
-
-Na spúšťanie projektu a nástrojov preferujeme:
+Verify the installation:
 
 ```bash
-uv run <command>
+uv --version
 ```
 
-Napríklad:
+### 2. Synchronize project dependencies
+
+Run the following command from the project root directory:
 
 ```bash
-uv run python main.py
+uv sync --locked
 ```
 
-Nové dependencies pridávaj pomocou:
+The virtual environment and project dependencies are managed automatically by uv using `pyproject.toml` and `uv.lock`.
+
+### 3. Install the Playwright browser
+
+```bash
+uv run playwright install chromium
+```
+
+## Usage
+
+Run the application from the project root directory:
+
+```bash
+uv run python -m src.main
+```
+
+Enter a search query when prompted:
+
+```text
+Enter product search query: Motorola
+```
+
+Example output:
+
+```text
+Experiment directory: data/2026-12-05_22-10-00_motorola
+
+Found 22 products
+
+...
+
+Extraction summary:
+Discovered products: 22
+Extracted smartphones: 13
+Skipped non-smartphones: 9
+Failed extractions: 0
+Results saved to: data/2026-12-05_22-10-00_motorola/products.json
+```
+
+Each execution creates a new experiment directory, even when the same search query is entered multiple times.
+
+Manual activation of the virtual environment is not required.
+
+## Dependency Management
+
+Project dependencies are managed using uv.
+
+To add a new dependency:
 
 ```bash
 uv add <package>
 ```
 
-Development dependencies:
-
-```bash
-uv add --dev <package>
-```
-
-Dependency odstrániš pomocou:
+To remove a dependency:
 
 ```bash
 uv remove <package>
 ```
 
-### Základné pravidlá
-
-* dependencies projektu spravujeme pomocou `uv`, nie pomocou `pip install`,
-* `pyproject.toml` commitujeme do Git repozitára,
-* `uv.lock` commitujeme do Git repozitára a neupravujeme ho manuálne,
-* lokálne virtuálne prostredie `.venv/` necommitujeme,
-* na spúšťanie príkazov preferujeme `uv run`.
-
-Podrobný spôsob práce s `uv` v rámci tohto projektu je popísaný v dokumente:
-
-### [`docs/uv-workflow.md`](docs/uv-workflow.md)
-
-Technické detaily, možnosti konfigurácie a ďalšie funkcie nástroja `uv` nájdeš v oficiálnej dokumentácii:
-
-**uv – oficiálna dokumentácia:**  
-https://docs.astral.sh/uv/
-
-**Inštalácia uv:**  
-https://docs.astral.sh/uv/getting-started/installation/
-
----
-
-## Git a GitLab
-
-Pri práci na projekte budeme používať **Git** na verzovanie zdrojového kódu a **GitLab** na zdieľanie repozitára a spoluprácu.
-
-Pred začiatkom vývoja je potrebné rozumieť základnému Git workflow.
-
-Mal by si vedieť:
-
-* aký je rozdiel medzi lokálnym a vzdialeným (*remote*) repozitárom,
-* naklonovať existujúci repozitár,
-* skontrolovať aktuálny stav repozitára,
-* stiahnuť najnovšie zmeny,
-* vytvárať a prepínať sa medzi branchami,
-* pripraviť zmeny na commit,
-* vytvoriť commit,
-* odoslať svoju branch do vzdialeného repozitára,
-* pracovať s Merge Requestom,
-* základný princíp kontroly a mergovania zmien do vetvy `main`.
-
-Medzi základné príkazy, s ktorými by si mal vedieť pracovať, patria:
+To synchronize the local environment:
 
 ```bash
-git clone
-git status
-git pull
-git branch
-git switch
-git add
-git commit
-git push
-git log
-git diff
+uv sync
 ```
 
-Nie je potrebné naučiť sa všetky Git príkazy naspamäť. Dôležité je najmä **pochopiť princíp práce s Gitom a vedieť, ktorý príkaz použiť v konkrétnej situácii**.
+Both `pyproject.toml` and `uv.lock` are tracked in the Git repository. The local virtual environment (`.venv/`) is excluded from version control.
 
----
+## Extracted Data
 
-## Odporúčané materiály
+The application extracts the following product information:
 
-Pred začiatkom práce na projekte si prejdi nasledujúce dva krátke kurzy.
+- Product ID and GTIN
+- Product name
+- Brand and category
+- Price and currency
+- Online and physical store availability
+- Product condition
+- Product URL
+- Product description
+- Technical specifications
 
-### 1. Introduction to Git
+## Experiment Storage
 
-**GitHub Skills – Introduction to Git**
+Each search is stored in a separate directory inside `data/`.
 
-https://github.com/skills/introduction-to-git
+The directory name is generated using the execution timestamp and a sanitized version of the search query.
 
-Kurz je určený pre začiatočníkov a vysvetľuje základné princípy práce s Gitom, napríklad:
-
-* repozitáre,
-* konfiguráciu Gitu,
-* commity,
-* históriu projektu,
-* porovnávanie zmien,
-* branches,
-* základné princípy spolupráce.
-
-Kurz používa Git cez **command line (CLI)** a Visual Studio Code.
-
----
-
-### 2. Introduction to GitHub
-
-**GitHub Skills – Introduction to GitHub**
-
-https://github.com/skills/introduction-to-github
-
-Tento kurz sa sústreďuje najmä na workflow pri spoločnom vývoji:
-
-1. vytvorenie branche,
-2. vykonanie zmien,
-3. vytvorenie commitu,
-4. odoslanie zmien,
-5. vytvorenie Pull Requestu,
-6. kontrolu zmien,
-7. merge.
-
-> **Poznámka:** Kurz používa GitHub, kde sa používa pojem **Pull Request**. V tomto projekte používame GitLab, kde sa rovnaký koncept označuje ako **Merge Request**.
-
-Princíp práce je však veľmi podobný.
-
----
-
-## Git Cheat Sheet
-
-Nie je potrebné pamätať si všetky Git príkazy.
-
-Pri práci môžeš používať stručný prehľad najčastejšie používaných príkazov:
-
-### Atlassian Git Cheat Sheet
-
-https://www.atlassian.com/git/tutorials/atlassian-git-cheatsheet
-
-Obsahuje prehľad príkazov pre:
-
-* vytvorenie a klonovanie repozitára,
-* prácu so zmenami,
-* commity,
-* branches,
-* vzdialené repozitáre,
-* históriu,
-* základné možnosti vrátenia zmien.
-
-Ako doplnkový materiál môžeš použiť aj:
-
-### GitHub Git Cheat Sheet
-
-https://docs.github.com/en/get-started/git-basics/git-cheatsheet
-
----
-
-## Workflow projektu
-
-Samotná znalosť Git príkazov nestačí. Pri práci na projekte budeme dodržiavať jednotný spôsob práce.
-
-Základný princíp je:
+Directory naming format:
 
 ```text
-main
-  │
-  └── nová branch
-         │
-         ├── development
-         ├── testovanie
-         ├── commit
-         └── push
-                │
-                └── Merge Request
-                       │
-                       ├── kontrola zmien
-                       ├── prípadné opravy
-                       └── merge do main
+YYYY-MM-DD_HH-MM-SS_search-query
 ```
 
-### Základné pravidlo
+Example:
 
-> **Zmeny nevykonávame priamo vo vetve `main`.**
+```text
+data/
+├── 2026-12-05_22-10-00_motorola/
+│   ├── raw/
+│   │   ├── product_1.html
+│   │   ├── product_2.html
+│   │   └── ...
+│   ├── products.json
+│   └── metadata.json
+├── 2026-12-05_22-15-00_iphone-15/
+│   ├── raw/
+│   ├── products.json
+│   └── metadata.json
+└── 2026-12-05_22-20-00_samsung-galaxy/
+    ├── raw/
+    ├── products.json
+    └── metadata.json
+```
 
-Pre každú samostatnú úlohu, novú funkcionalitu alebo opravu sa vytvára vlastná branch. Zmena sa do `main` dostane až po dokončení práce a kontrole prostredníctvom **Merge Requestu**.
+Previous experiment results are preserved and are not overwritten by subsequent searches.
 
-Podrobné pravidlá týkajúce sa:
+## Experiment Metadata
 
-* práce s branchami,
-* pomenovania branchí,
-* vytvárania commitov,
-* pomenovania commitov,
-* Merge Requestov,
-* práce s vetvou `main`,
-* používania `.gitignore`,
-* citlivých údajov a konfiguračných súborov,
+Each completed experiment contains a `metadata.json` file with the following information:
 
-sú uvedené v samostatnom dokumente:
+- Search query
+- E-commerce store
+- Experiment start time
+- Experiment finish time
+- Execution duration in seconds
+- Number of discovered products
+- Number of successfully extracted smartphones
+- Number of skipped non-smartphone products
+- Number of failed extractions
 
-### [`docs/git-workflow.md`](docs/git-workflow.md)
+Example metadata:
 
-Tento dokument si prečítaj **pred vykonaním prvých zmien v projekte**.
+```json
+{
+    "query": "Motorola",
+    "store": "NAY.sk",
+    "started_at": "2026-12-05T22:14:32.836888+01:00",
+    "finished_at": "2026-12-05T22:15:23.920856+01:00",
+    "duration_seconds": 51.08,
+    "discovered_products": 22,
+    "extracted_smartphones": 12,
+    "skipped_non_smartphones": 10,
+    "failed_extractions": 0
+}
+```
 
----
+Experiment metadata allows extraction results and execution statistics to be compared across different search queries.
+
+## Output
+
+Each completed experiment contains:
+
+- `products.json` — extracted and validated product information.
+- `metadata.json` — experiment information and extraction statistics.
+- `raw/` — raw HTML pages of successfully processed smartphones.
+
+All extracted JSON results and experiment metadata are tracked in the Git repository.
+
+To reduce repository size, only the first five raw HTML pages of each experiment are included in version control. The remaining HTML pages are stored locally.
+
+This approach preserves structured experiment results and provides representative HTML samples for manual verification and further analysis.
+
+## Project Structure
+
+```text
+.
+├── src/
+│   ├── main.py
+│   ├── navigation/
+│   │   └── adapters/
+│   │       └── nay.py
+│   ├── extraction/
+│   │   └── structured.py
+│   ├── models/
+│   │   └── product.py
+│   ├── validation/
+│   │   └── domain_filter.py
+│   └── storage/
+│       ├── __init__.py
+│       └── experiment.py
+├── data/
+│   └── <experiment-directory>/
+│       ├── raw/
+│       │   └── product_*.html
+│       ├── products.json
+│       └── metadata.json
+├── docs/
+├── pyproject.toml
+├── uv.lock
+├── .gitignore
+├── README.md
+└── PROTOTYPE.md
+```
+
+### Module Responsibilities
+
+| Module | Responsibility |
+|---|---|
+| `main.py` | Application entry point and extraction workflow |
+| `navigation/` | Browser navigation and store-specific adapters |
+| `extraction/` | Structured data extraction and JSON-LD processing |
+| `models/` | Product data models and validation |
+| `validation/` | Product domain filtering |
+| `storage/` | Experiment directory creation and JSON storage |
+| `data/` | Stored experiment results and raw HTML samples |
+
+## Current Limitations
+
+- Only NAY.sk is currently supported.
+- Product discovery is limited to the initial search results.
+- Product discovery relies on website-specific selectors.
+- Structured extraction depends on the availability and quality of JSON-LD data.
+- JSON-LD recovery handles only known syntax errors.
+- Technical specifications are not yet normalized.
+- Interrupted searches may leave incomplete experiment directories.
+- Product ranking and recommendation are not yet implemented.
+
+## Future Development
+
+- Smartphone specification normalization.
+- Data provenance tracking.
+- Semantic extraction using Crawl4AI and LLM.
+- Hybrid structural and semantic extraction.
+- Support for additional e-commerce stores.
+- Agent orchestration using LangGraph.
+- User requirement analysis.
+- Product filtering, ranking and recommendation.
+- Experimental evaluation of extraction methods.
+
+## Project Status
+
+Functional prototype with persistent experiment storage — under active development.
+
+Developed as part of a bachelor's thesis at Pavol Jozef Šafárik University in Košice.
