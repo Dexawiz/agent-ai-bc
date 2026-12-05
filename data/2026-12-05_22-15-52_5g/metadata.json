@@ -1,0 +1,11 @@
+{
+    "query": "5G",
+    "store": "NAY.sk",
+    "started_at": "2026-12-05T22:15:52.131907+01:00",
+    "finished_at": "2026-12-05T22:16:56.044142+01:00",
+    "duration_seconds": 63.91,
+    "discovered_products": 24,
+    "extracted_smartphones": 22,
+    "skipped_non_smartphones": 2,
+    "failed_extractions": 0
+}

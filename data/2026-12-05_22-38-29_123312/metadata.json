@@ -1,0 +1,11 @@
+{
+    "query": "123312",
+    "store": "NAY.sk",
+    "started_at": "2026-12-05T22:38:29.764125+01:00",
+    "finished_at": "2026-12-05T22:38:46.421018+01:00",
+    "duration_seconds": 16.66,
+    "discovered_products": 1,
+    "extracted_smartphones": 0,
+    "skipped_non_smartphones": 1,
+    "failed_extractions": 0
+}

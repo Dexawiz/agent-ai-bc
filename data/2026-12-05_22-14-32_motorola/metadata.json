@@ -1,0 +1,11 @@
+{
+    "query": "Motorola",
+    "store": "NAY.sk",
+    "started_at": "2026-12-05T22:14:32.836888+01:00",
+    "finished_at": "2026-12-05T22:15:23.920856+01:00",
+    "duration_seconds": 51.08,
+    "discovered_products": 22,
+    "extracted_smartphones": 12,
+    "skipped_non_smartphones": 10,
+    "failed_extractions": 0
+}

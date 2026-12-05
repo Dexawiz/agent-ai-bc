@@ -1,0 +1,11 @@
+{
+    "query": "Samsung Galaxy",
+    "store": "NAY.sk",
+    "started_at": "2026-12-05T22:13:03.619518+01:00",
+    "finished_at": "2026-12-05T22:14:09.333381+01:00",
+    "duration_seconds": 65.71,
+    "discovered_products": 22,
+    "extracted_smartphones": 22,
+    "skipped_non_smartphones": 0,
+    "failed_extractions": 0
+}

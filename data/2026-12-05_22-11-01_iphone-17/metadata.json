@@ -1,0 +1,11 @@
+{
+    "query": "iphone 17",
+    "store": "NAY.sk",
+    "started_at": "2026-12-05T22:11:01.257988+01:00",
+    "finished_at": "2026-12-05T22:12:14.945943+01:00",
+    "duration_seconds": 73.69,
+    "discovered_products": 22,
+    "extracted_smartphones": 22,
+    "skipped_non_smartphones": 0,
+    "failed_extractions": 0
+}
