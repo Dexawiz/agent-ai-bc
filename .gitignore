@@ -10,6 +10,16 @@ __pycache__/
 # Environment variables
 .env
 
-# Generated data
-data/raw/
-data/products.json
+# Old experiment outputs
+/data/products.json
+/data/raw/
+
+# Raw HTML pages
+/data/*/raw/*
+
+# Keep the first 5 HTML pages of each experiment
+!/data/*/raw/product_1.html
+!/data/*/raw/product_2.html
+!/data/*/raw/product_3.html
+!/data/*/raw/product_4.html
+!/data/*/raw/product_5.html

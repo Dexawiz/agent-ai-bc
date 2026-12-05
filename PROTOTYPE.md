@@ -8,6 +8,8 @@ The selected product domain is **mobile phones (smartphones)**.
 
 The current prototype automatically searches for products on NAY.sk, visits individual product pages, extracts product information and technical specifications, and stores the results in a structured JSON format.
 
+Each search is stored in a separate experiment directory, allowing previous results to be preserved and analyzed.
+
 ## Features
 
 - Automated browser navigation and product search.
@@ -19,6 +21,10 @@ The current prototype automatically searches for products on NAY.sk, visits indi
 - Storage of extracted data in JSON format.
 - Storage of raw HTML pages for further analysis.
 - Handling of empty search queries and missing search results.
+- Automatic creation of a unique directory for each search.
+- Preservation of previous experiment results.
+- Collection of experiment metadata and extraction statistics.
+- Measurement of search execution time.
 
 ## Technologies
 
@@ -75,13 +81,21 @@ Enter product search query: Motorola
 Example output:
 
 ```text
+Experiment directory: data/2026-12-05_22-10-00_motorola
+
+Found 22 products
+
+...
+
 Extraction summary:
 Discovered products: 22
 Extracted smartphones: 13
 Skipped non-smartphones: 9
 Failed extractions: 0
-Results saved to: data\products.json
+Results saved to: data/2026-12-05_22-10-00_motorola/products.json
 ```
+
+Each execution creates a new experiment directory, even when the same search query is entered multiple times.
 
 Manual activation of the virtual environment is not required.
 
@@ -123,14 +137,86 @@ The application extracts the following product information:
 - Product description
 - Technical specifications
 
+## Experiment Storage
+
+Each search is stored in a separate directory inside `data/`.
+
+The directory name is generated using the execution timestamp and a sanitized version of the search query.
+
+Directory naming format:
+
+```text
+YYYY-MM-DD_HH-MM-SS_search-query
+```
+
+Example:
+
+```text
+data/
+├── 2026-12-05_22-10-00_motorola/
+│   ├── raw/
+│   │   ├── product_1.html
+│   │   ├── product_2.html
+│   │   └── ...
+│   ├── products.json
+│   └── metadata.json
+├── 2026-12-05_22-15-00_iphone-15/
+│   ├── raw/
+│   ├── products.json
+│   └── metadata.json
+└── 2026-12-05_22-20-00_samsung-galaxy/
+    ├── raw/
+    ├── products.json
+    └── metadata.json
+```
+
+Previous experiment results are preserved and are not overwritten by subsequent searches.
+
+## Experiment Metadata
+
+Each completed experiment contains a `metadata.json` file with the following information:
+
+- Search query
+- E-commerce store
+- Experiment start time
+- Experiment finish time
+- Execution duration in seconds
+- Number of discovered products
+- Number of successfully extracted smartphones
+- Number of skipped non-smartphone products
+- Number of failed extractions
+
+Example metadata:
+
+```json
+{
+    "query": "Motorola",
+    "store": "NAY.sk",
+    "started_at": "2026-12-05T22:14:32.836888+01:00",
+    "finished_at": "2026-12-05T22:15:23.920856+01:00",
+    "duration_seconds": 51.08,
+    "discovered_products": 22,
+    "extracted_smartphones": 12,
+    "skipped_non_smartphones": 10,
+    "failed_extractions": 0
+}
+```
+
+Experiment metadata allows extraction results and execution statistics to be compared across different search queries.
+
 ## Output
 
-- `data/products.json` — extracted and validated product information.
-- `data/raw/` — raw HTML pages of successfully processed smartphones.
+Each completed experiment contains:
 
-Previous generated results are replaced during subsequent successful searches.
+- `products.json` — extracted and validated product information.
+- `metadata.json` — experiment information and extraction statistics.
+- `raw/` — raw HTML pages of successfully processed smartphones.
 
-Generated data files are excluded from version control.
+All extracted JSON results and experiment metadata are tracked in the Git repository.
+
+To reduce repository size, only the first five raw HTML pages of each experiment are included in version control. The remaining HTML pages are stored locally.
+
+This approach preserves structured experiment results and provides representative HTML samples for manual verification and further analysis.
 
 ## Project Structure
 
@@ -145,18 +231,36 @@ Generated data files are excluded from version control.
 │   │   └── structured.py
 │   ├── models/
 │   │   └── product.py
-│   └── validation/
-│       └── domain_filter.py
+│   ├── validation/
+│   │   └── domain_filter.py
+│   └── storage/
+│       ├── __init__.py
+│       └── experiment.py
 ├── data/
-│   ├── raw/
-│   └── products.json
+│   └── <experiment-directory>/
+│       ├── raw/
+│       │   └── product_*.html
+│       ├── products.json
+│       └── metadata.json
+├── docs/
 ├── pyproject.toml
 ├── uv.lock
 ├── .gitignore
-└── README.md
+├── README.md
+└── PROTOTYPE.md
 ```
 
-The `data/` directory and its output files are generated during execution.
+### Module Responsibilities
+
+| Module | Responsibility |
+|---|---|
+| `main.py` | Application entry point and extraction workflow |
+| `navigation/` | Browser navigation and store-specific adapters |
+| `extraction/` | Structured data extraction and JSON-LD processing |
+| `models/` | Product data models and validation |
+| `validation/` | Product domain filtering |
+| `storage/` | Experiment directory creation and JSON storage |
+| `data/` | Stored experiment results and raw HTML samples |
 
 ## Current Limitations
 
@@ -166,6 +270,8 @@ The `data/` directory and its output files are generated during execution.
 - Structured extraction depends on the availability and quality of JSON-LD data.
 - JSON-LD recovery handles only known syntax errors.
 - Technical specifications are not yet normalized.
+- Interrupted searches may leave incomplete experiment directories.
+- Product ranking and recommendation are not yet implemented.
 
 ## Future Development
 
@@ -181,6 +287,6 @@ The `data/` directory and its output files are generated during execution.
 
 ## Project Status
 
-Initial functional prototype — under active development.
+Functional prototype with persistent experiment storage — under active development.
 
 Developed as part of a bachelor's thesis at Pavol Jozef Šafárik University in Košice.

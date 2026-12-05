@@ -1,6 +1,6 @@
 
-import json
-from pathlib import Path
+from datetime import datetime
+from time import perf_counter
 
 from playwright.sync_api import sync_playwright
 from pydantic import ValidationError
@@ -9,7 +9,11 @@ from src.navigation.adapters.nay import NayAdapter
 from src.extraction.structured import extract_product
 from src.models.product import Product
 from src.validation.domain_filter import is_smartphone
-from playwright.sync_api import sync_playwright, Error
+from src.storage.experiment import (
+    create_experiment_directory,
+    save_json
+)
+
 
 def main():
     results = []
@@ -22,10 +26,16 @@ def main():
         print("Search query cannot be empty")
         return
 
+    started_at = datetime.now().astimezone()
+    start_time = perf_counter()
+
+    experiment_dir = create_experiment_directory(query)
+    raw_dir = experiment_dir / "raw"
+
+    print(f"Experiment directory: {experiment_dir}")
+
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(
-            headless=False
-        )
+        browser = playwright.chromium.launch(headless=False)
 
         try:
             page = browser.new_page()
@@ -38,27 +48,14 @@ def main():
 
             print(f"Found {len(candidates)} products")
 
-            raw_dir = Path("data/raw")
-            raw_dir.mkdir(parents=True, exist_ok=True)
-
-            # Remove HTML files from the previous search
-            for file in raw_dir.glob("product_*.html"):
-                file.unlink()
-
             for index, candidate in enumerate(candidates, 1):
-
                 print(
                     f"[{index}/{len(candidates)}] "
                     f"{candidate['name']}"
                 )
 
                 try:
-                    # Acquire product page
-                    html = adapter.get_product_page(
-                        candidate["url"]
-                    )
-
-                    # Extract structured product data
+                    html = adapter.get_product_page(candidate["url"])
                     product = extract_product(html)
 
                     if product is None:
@@ -66,47 +63,35 @@ def main():
                         failed += 1
                         continue
 
-                    # Verify product identity
                     if product["id"] != candidate["id"]:
                         print("Product ID mismatch")
                         failed += 1
                         continue
 
-                    # Filter unsupported product categories
                     if not is_smartphone(product):
                         print(
-                            f"[SKIPPED] Unsupported product category: "
+                            "[SKIPPED] Unsupported product category: "
                             f"{product.get('category')}"
                         )
                         skipped += 1
                         continue
 
-                    # Preserve listing-level availability
-                    product["listing_availability"] = (
-                        candidate.get("availability")
+                    product["listing_availability"] = candidate.get(
+                        "availability"
                     )
 
-                    # Validate product data
-                    validated_product = Product.model_validate(
-                        product
+                    validated_product = Product.model_validate(product)
+
+                    serialized_product = validated_product.model_dump(
+                        mode="json"
                     )
 
-                    serialized_product = (
-                        validated_product.model_dump(mode="json")
-                    )
-
-                    # Save HTML only for validated smartphones
                     html_path = (
-                        raw_dir /
-                        f"product_{len(results) + 1}.html"
+                        raw_dir / f"product_{len(results) + 1}.html"
                     )
 
-                    html_path.write_text(
-                        html,
-                        encoding="utf-8"
-                    )
+                    html_path.write_text(html, encoding="utf-8")
 
-                    # Add successfully processed product
                     results.append(serialized_product)
 
                     print(
@@ -123,28 +108,35 @@ def main():
                     failed += 1
                     print(f"Extraction failed: {error}")
 
-            # Save extracted products
-            output = Path("data/products.json")
+            output = experiment_dir / "products.json"
 
-            output.write_text(
-                json.dumps(
-                    results,
-                    ensure_ascii=False,
-                    indent=4
+            save_json(output, results)
+
+            metadata = {
+                "query": query,
+                "store": "NAY.sk",
+                "started_at": started_at.isoformat(),
+                "finished_at": datetime.now().astimezone().isoformat(),
+                "duration_seconds": round(
+                    perf_counter() - start_time, 2
                 ),
-                encoding="utf-8"
+                "discovered_products": len(candidates),
+                "extracted_smartphones": len(results),
+                "skipped_non_smartphones": skipped,
+                "failed_extractions": failed
+            }
+
+            save_json(
+                experiment_dir / "metadata.json",
+                metadata
             )
 
-            # Print extraction statistics
             print("\nExtraction summary:")
             print(f"Discovered products: {len(candidates)}")
             print(f"Extracted smartphones: {len(results)}")
             print(f"Skipped non-smartphones: {skipped}")
             print(f"Failed extractions: {failed}")
             print(f"Results saved to: {output}")
-
-        except Error as error:
-            print(f"[ERROR] Playwright error: {error}")
 
         finally:
             browser.close()
